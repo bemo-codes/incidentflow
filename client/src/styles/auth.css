@@ -16,3 +16,7 @@
 .input-icon input { padding:11px 42px; background:var(--panel) }
 .input-icon button { position:absolute; right:4px }
 .center { text-align:center }
+.demo-entry { display:grid; gap:8px; text-align:center }
+.demo-entry .button { min-height:44px; background:transparent; border-color:var(--edge) }
+.demo-entry .button:hover { background:var(--panel); border-color:var(--accent) }
+.demo-entry .lucide { color:var(--accent); width:15px; height:15px }

@@ -1,3 +1,12 @@
+// Choose the data source once per page load, before restoring any account session.
+export const demoMode = /^\/demo(?:\/|$)/i.test(globalThis.location.pathname)
+
+export async function leaveDemo(restart = false) {
+  const { resetDemo } = await import('./demo')
+  resetDemo()
+  globalThis.location.replace(restart ? '/demo' : '/login')
+}
+
 let scope = new AbortController()
 export function cancelPrivate() {
   scope.abort()
@@ -7,6 +16,11 @@ export function cancelPrivate() {
 export async function api(path, method = 'GET', body, signal) {
   const privateRoute = !path.startsWith('/auth/')
   const request = privateRoute ? AbortSignal.any([scope.signal, ...(signal ? [signal] : [])]) : signal
+  if (demoMode) {
+    const { demoRequest } = await import('./demo')
+    request?.throwIfAborted()
+    return demoRequest(path, method, body)
+  }
   const response = await fetch('/api'+path, {
     method, signal: request, credentials: 'same-origin',
     headers: method === 'GET' ? {} : { 'X-IncidentFlow': '1', 'Content-Type': 'application/json' },

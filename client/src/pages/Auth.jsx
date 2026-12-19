@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Mail, Lock, User, LoaderCircle } from 'lucide-react'
+import { Eye, EyeOff, Mail, Lock, User, LoaderCircle, Play } from 'lucide-react'
 import { Brand } from '../components/common/Brand'
 import Signal from '../components/common/Signal'
 import { useContext, useState } from 'react'
@@ -58,6 +58,10 @@ export default function Auth() {
           {field('confirmation','Confirm password',Lock,'new-password','password')}</>}
         {error && <div role="alert">{error}</div>}
         <button className="primary" disabled={busy}>{busy && <LoaderCircle className="spin"/>}{register?'Register':'Sign in'}</button>
+        {!busy && <div className="demo-entry">
+          <a className="button" href="/demo"><Play aria-hidden="true"/>Try demo</a>
+          <small>Explore 24 sample incidents without an account.</small>
+        </div>}
         {!busy && <p className="center">{register?'Already registered? ':'New to IncidentFlow? '}
           <Link state={state} to={register?'/login':'/register'}>{register?'Sign in':'Create account'}</Link></p>}
       </form>

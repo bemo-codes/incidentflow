@@ -10,5 +10,6 @@ import './styles/layout.css'
 import './styles/preferences.css'
 import './styles/responsive.css'
 import App from './App'
+import { demoMode } from './services/api'
 
-createRoot(document.getElementById('root')).render(<BrowserRouter><App/></BrowserRouter>)
+createRoot(document.getElementById('root')).render(<BrowserRouter basename={demoMode ? '/demo' : '/'}><App/></BrowserRouter>)

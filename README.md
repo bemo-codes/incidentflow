@@ -2,9 +2,11 @@
 
 **Track a service incident from the first report through recovery and reopening.** IncidentFlow is a MERN application for engineers who want to see which issues need attention, what changed during an investigation and how a previous fix worked.
 
-**[Live demo](https://incidentflow-d1fg.onrender.com/)** · [Run locally](#run-locally) · [Try the workflow](#try-the-workflow) · [Screenshots](#screenshots) · [Test results](#test-results) · [Code0 development notes](docs/AI_USAGE.md)
+**[Try demo](https://incidentflow-d1fg.onrender.com/demo)** · [Sign in](https://incidentflow-d1fg.onrender.com/login) · [Run locally](#run-locally) · [Try the workflow](#try-the-workflow) · [Screenshots](#screenshots) · [Test results](#test-results) · [Code0 development notes](docs/AI_USAGE.md)
 
-[Create a test account](https://incidentflow-d1fg.onrender.com/register) to try the workflow in a private workspace. Use fictional incident details. The first visit after a period of inactivity can take about a minute while Render starts the service.
+Explore 24 fictional incidents without an account. Open **Production database connections time out**, record a resolution and reopen it to see the notes in its timeline. Demo changes stay in your browser tab. **Reset demo** restores all 24 incidents and **Exit demo** clears your changes.
+
+[Create an account](https://incidentflow-d1fg.onrender.com/register) to save incidents in a private workspace. The first visit after a period of inactivity can take about a minute while Render starts the service.
 
 ![IncidentFlow overview with two active critical incidents at the top of the queue and a severity breakdown](docs/screenshots/overview.webp)
 
@@ -99,21 +101,24 @@ The first three views show the same 24 fictional incidents. The timeline shows a
 
 During development, Vite forwards `/api` calls to Express. The server uses an HTTP-only cookie for the session, checks the authenticated user and scopes database queries to that account. A status change updates the incident and its history together. The client then refreshes the relevant views.
 
-In the [deployed version](https://github.com/bemo-codes/incidentflow/commit/4c83c8ceaa88f427753a6362ebf47e5ef4449c06), Express serves the React build and the API from the same origin. On Render, `/api/health` reports whether the database connection is ready. After building locally, run `node server/scripts/checkBuild.js` to check direct links, static assets and API responses without an Atlas connection.
+In the [deployed version](https://github.com/bemo-codes/incidentflow/tree/deploy/render), Express serves the React build and the API from the same origin. On Render, `/api/health` reports whether the database connection is ready. The `/demo` routes use the same screens with a browser-only data source. Demo incidents never reach the account API or MongoDB. Edits survive refresh in session storage when available. If storage is blocked, a refresh restores the original samples.
+
+After building locally, run `node server/scripts/checkBuild.js` to check direct links, static assets and API responses without an Atlas connection.
 
 See the [API guide](docs/api.md) for request formats and the [testing guide](docs/TESTING.md) for additional checks.
 
 ## Test results
 
-A fresh clone of [the application before deployment](https://github.com/bemo-codes/incidentflow/commit/885587c1d1632b6e8f76fcfed8aeba95462df5c9) passed **79 tests across 12 files** on Windows. The production build and routing checks also passed on Render.
+A fresh clone of [the application before deployment](https://github.com/bemo-codes/incidentflow/commit/885587c1d1632b6e8f76fcfed8aeba95462df5c9) passed **79 tests across 12 files** on Windows. The demo update adds three frontend tests covering filters, edits, session isolation and storage failures. The following checks ran on the demo update unless marked otherwise.
 
 | Command | Recorded result |
 | --- | --- |
-| `npm.cmd test -w server` | 62 passed across 9 files, including 7 demo data tests |
-| `npm.cmd test -w client` | 17 passed across 3 files |
+| `npm.cmd test -w server` | 62 passed across 9 files on Windows before deployment. The demo update passed 35 tests across 6 files in the deployment workspace. The other 27 require a disposable MongoDB instance. |
+| `npm.cmd test -w client` | 20 passed across 4 files |
 | `npm.cmd run lint` | Passed |
 | `npm.cmd run build` | Passed |
-| `npm.cmd audit` | 0 vulnerabilities reported at the time of the check |
+| `node server/scripts/checkBuild.js` | Passed for account and demo routes |
+| `npm.cmd audit` | 0 vulnerabilities reported in the Windows check |
 
 Run `npm.cmd test` for the combined suite. Database tests use a disposable MongoDB instance. The first run needs access to download the MongoDB binary, a writable cache and local loopback connections. If the first run times out, check the download and rerun once it completes. Skipped tests do not count as passes.
 

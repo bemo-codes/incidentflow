@@ -1,7 +1,8 @@
+import { leaveDemo } from '../../services/api'
 import Commands from './Commands'
 import { useContext, useState, useEffect } from 'react'
 import { NavLink, Navigate, Outlet, useLocation, Link } from 'react-router-dom'
-import { Activity, LayoutDashboard, Settings, ChartPie, RefreshCw, Plus, PanelLeft, Menu, Sun, Moon, ChevronsUpDown, LogOut, ChevronRight } from 'lucide-react'
+import { Activity, LayoutDashboard, Settings, ChartPie, RefreshCw, Plus, PanelLeft, Menu, Sun, Moon, RotateCcw, FlaskConical, ChevronsUpDown, LogOut, ChevronRight } from 'lucide-react'
 import { Session } from '../../context/Session'
 import { Theme } from '../../context/Theme'
 import { Stats } from '../../context/Stats'
@@ -25,7 +26,7 @@ function Navigation({ user, logout, active, close }) {
       <summary aria-label={'Account for '+user.name}><Avatar name={user.name}/><span>{user.name}</span><ChevronsUpDown/></summary>
       <div className="panel">
         <Link className="button quiet" to="/settings" onClick={close}><Settings/>Settings</Link>
-        <button className="quiet" onClick={logout}><LogOut/>Sign out</button>
+        <button className="quiet" onClick={logout}><LogOut/>{user.demo ? 'Exit demo' : 'Sign out'}</button>
       </div>
     </details>
   </>
@@ -81,6 +82,14 @@ function Workspace() {
             {!settings && <Link className="button primary" aria-label="New incident" to="/incidents?create=1"><Plus/><span>New incident</span></Link>}
           </div>
         </header>
+        {user.demo && <section aria-label="Demo controls" className="demo-bar row spread">
+          <div className="row"><strong><FlaskConical aria-hidden="true"/> Demo</strong>
+            <span>Sample data · Changes stay in this tab</span></div>
+          <div className="row">
+            <button className="quiet" onClick={() => leaveDemo(true)}><RotateCcw aria-hidden="true"/>Reset demo</button>
+            <button onClick={logout}>Exit demo</button>
+          </div>
+        </section>}
         <main id="content" tabIndex={-1} className="workspace stack"><Outlet/></main>
       </div>
     </div>

@@ -34,7 +34,8 @@ export function createApp(config, isReady = ready) {
     const dist = fileURLToPath(new URL('../client/dist/', import.meta.url))
     app.use(express.static(dist, { index: false, redirect: false }))
     // Serve the entry point on direct visits to client routes. Missing assets stay 404s.
-    app.get(['/', '/login', '/register', '/incidents', '/incidents/:id', '/analytics', '/settings'],
+    const pages = ['/', '/incidents', '/incidents/:id', '/analytics', '/settings']
+    app.get(['/login', '/register', ...pages, ...pages.map(path => path === '/' ? '/demo' : '/demo' + path)],
       (req, res) => res.sendFile('index.html', { root: dist }))
   }
   app.use(notFound)

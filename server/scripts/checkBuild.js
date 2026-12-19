@@ -9,7 +9,8 @@ assert.match(page.text, /id="root"/)
 const script = page.text.match(/src="(\/assets\/[^"]+\.js)"/)
 assert.ok(script, 'Expected a compiled frontend entry point')
 await request(app).get(script[1]).expect(200).expect('Content-Type', /javascript/)
-for (const path of ['/login', '/register', '/incidents', '/incidents/example', '/analytics', '/settings']) {
+const pages = ['/incidents', '/incidents/example', '/analytics', '/settings']
+for (const path of ['/login', '/register', '/demo', ...pages, ...pages.map(path => '/demo' + path)]) {
   const response = await request(app).get(path).expect(200)
   assert.equal(response.text, page.text, path)
 }

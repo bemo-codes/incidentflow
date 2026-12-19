@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from 'react'
-import { api, cancelPrivate } from '../services/api'
+import { api, cancelPrivate, demoMode, leaveDemo } from '../services/api'
 
 export const Session = createContext({})
 export function SessionProvider({ children }) {
@@ -26,6 +26,7 @@ export function SessionProvider({ children }) {
     }
   }, [attempt])
   async function logout() {
+    if (demoMode) return leaveDemo()
     try {
       await api('/auth/logout', 'POST', {})
       clear()

@@ -30,8 +30,8 @@ export default function Settings() {
       <small>System follows your device’s color preference.</small>
     </section>
     <section className="panel row spread">
-      <div><h2>Session</h2><p>Signing out ends this browser session.</p></div>
-      <button onClick={logout}><LogOut/>Sign out</button>
+      <div><h2>Session</h2><p>{user.demo ? 'Exiting clears your demo changes.' : 'Signing out ends this browser session.'}</p></div>
+      <button onClick={logout}><LogOut/>{user.demo ? 'Exit demo' : 'Sign out'}</button>
     </section>
   </div>
 }

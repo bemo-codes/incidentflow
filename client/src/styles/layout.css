@@ -33,3 +33,14 @@ dialog [role=combobox] { margin-top:16px }
 .rail .account summary { list-style:none }
 .account summary .avatar { flex-shrink:0 }
 .workspace .subject { overflow-wrap:anywhere }
+.demo-bar { padding:7px clamp(16px,3vw,40px); border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--accent) 6%,var(--bg)); font-size:13px; color:var(--secondary) }
+.demo-bar strong { color:var(--accent) }
+.demo-bar .row { gap:8px }
+.demo-bar button { color:var(--text) }
+@media(max-width:680px) {
+  .demo-bar { gap:4px; padding:6px 12px }
+  .demo-bar span { display:none }
+  .demo-bar button { padding-inline:7px }
+  .demo-bar .row { gap:4px }
+}
