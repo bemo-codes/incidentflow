@@ -1,0 +1,24 @@
+{
+  "name": "incidentflow",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "test": "npm test -w server",
+    "lint": "eslint .",
+    "build": "npm run build -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9",
+    "eslint": "^9",
+    "@eslint/js": "^9",
+    "globals": "^16",
+    "eslint-plugin-react": "^7"
+  }
+}

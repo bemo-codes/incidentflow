@@ -155,3 +155,30 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Local tools and test caches
+.code0/
+.codex/
+.claude/
+.cursor/
+.agents/
+.windsurf/
+.continue/
+.vitest/
+.vite-temp/
+cache/
+coverage-final.json
+cobertura-coverage.xml
+
+# Local MongoDB downloads and data
+mongodb-binaries/
+mongodb-memory-server/
+.mongodb/
+mongodb-*.zip
+mongodb-*.tar.gz
+mongod
+mongod.exe
+mongod-*
+*.wt
+WiredTiger*
+mongod.lock
