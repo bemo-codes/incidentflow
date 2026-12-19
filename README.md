@@ -2,7 +2,9 @@
 
 **Track a service incident from the first report through recovery and reopening.** IncidentFlow is a MERN application for engineers who want to see which issues need attention, what changed during an investigation and how a previous fix worked.
 
-[Run locally](#run-locally) · [Try the workflow](#try-the-workflow) · [Screenshots](#screenshots) · [Test results](#test-results) · [Code0 development notes](docs/AI_USAGE.md)
+**[Live demo](https://incidentflow-d1fg.onrender.com/)** · [Run locally](#run-locally) · [Try the workflow](#try-the-workflow) · [Screenshots](#screenshots) · [Test results](#test-results) · [Code0 development notes](docs/AI_USAGE.md)
+
+[Create a test account](https://incidentflow-d1fg.onrender.com/register) to try the workflow in a private workspace. Use fictional incident details. The first visit after a period of inactivity can take about a minute while Render starts the service.
 
 ![IncidentFlow overview with two active critical incidents at the top of the queue and a severity breakdown](docs/screenshots/overview.webp)
 
@@ -97,18 +99,20 @@ The first three views show the same 24 fictional incidents. The timeline shows a
 
 During development, Vite forwards `/api` calls to Express. The server uses an HTTP-only cookie for the session, checks the authenticated user and scopes database queries to that account. A status change updates the incident and its history together. The client then refreshes the relevant views.
 
+In the [deployed version](https://github.com/bemo-codes/incidentflow/commit/4c83c8ceaa88f427753a6362ebf47e5ef4449c06), Express serves the React build and the API from the same origin. On Render, `/api/health` reports whether the database connection is ready. After building locally, run `node server/scripts/checkBuild.js` to check direct links, static assets and API responses without an Atlas connection.
+
 See the [API guide](docs/api.md) for request formats and the [testing guide](docs/TESTING.md) for additional checks.
 
 ## Test results
 
-The local verification runs on Windows passed **79 tests across 12 files**. The two workspaces were run separately.
+A fresh clone of [the application before deployment](https://github.com/bemo-codes/incidentflow/commit/885587c1d1632b6e8f76fcfed8aeba95462df5c9) passed **79 tests across 12 files** on Windows. The production build and routing checks also passed on Render.
 
 | Command | Recorded result |
 | --- | --- |
 | `npm.cmd test -w server` | 62 passed across 9 files, including 7 demo data tests |
 | `npm.cmd test -w client` | 17 passed across 3 files |
 | `npm.cmd run lint` | Passed |
-| `npm.cmd run build` | Passed with a bundle size warning |
+| `npm.cmd run build` | Passed |
 | `npm.cmd audit` | 0 vulnerabilities reported at the time of the check |
 
 Run `npm.cmd test` for the combined suite. Database tests use a disposable MongoDB instance. The first run needs access to download the MongoDB binary, a writable cache and local loopback connections. If the first run times out, check the download and rerun once it completes. Skipped tests do not count as passes.
@@ -123,6 +127,5 @@ I used the **CodeZero (Code0) VS Code extension with OpenAI Codex** for planning
 
 - Incident reports are entered manually. The app does not poll cloud infrastructure or detect outages automatically.
 - Workspaces are private to individual accounts. Shared team queues, on-call schedules and external notifications are outside this version.
-- The production build reported a 564.85 kB minified entry chunk. Further code splitting is a possible improvement.
 
 Built by [Shivam Kurlekar](https://github.com/bemo-codes).
