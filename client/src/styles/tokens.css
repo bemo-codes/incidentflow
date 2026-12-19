@@ -1,0 +1,23 @@
+:root {
+  color-scheme:dark;
+  --bg:#090c10; --rail:#0d1117; --panel:#11161e; --raised:#161d27;
+  --line:#242d39; --edge:#45546a; --text:#f1f5f9; --secondary:#9aa9bc; --muted:#8694a8;
+  --accent:#22d3ee; --ink:#06222a; --violet:#a78bfa; --green:#34d399;
+  --amber:#fbbf24; --bad:#fb7185; --blue:#60a5fa; --orange:#fb923c;
+  --sans:"Geist","Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"Geist Mono","JetBrains Mono",Consolas,monospace;
+  --radius:10px; --gap:16px; --pad:20px; --speed:180ms;
+}
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#f5f7fa; --rail:#eef2f6; --panel:#fff; --raised:#f2f6fa;
+  --line:#d9e1ea; --edge:#8494a8; --text:#112033; --secondary:#455770; --muted:#576980;
+  --accent:#006c83; --ink:white; --violet:#7044ba; --green:#047354;
+  --amber:#865800; --bad:#bb2144; --blue:#205eb2; --orange:#af4407;
+}
+.Critical { --tone:var(--bad) }
+.High { --tone:var(--orange) }
+.Medium,.Investigating { --tone:var(--amber) }
+.Low,.Open { --tone:var(--blue) }
+.Monitoring { --tone:var(--violet) }
+.Resolved { --tone:var(--green) }

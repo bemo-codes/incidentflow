@@ -1,0 +1,91 @@
+.shell > div,.crumb,.tools,.split > *, .columns > *, .themes > * { min-width:0 }
+.rail { z-index:2 }
+dialog .rail { height:auto; position:static; background:none; border:none; padding:0 }
+dialog .account { margin-top:16px }
+dialog .account .panel { position:static; width:100% }
+.topbar time { animation:acknowledge 1s ease-out }
+@keyframes acknowledge { from { color:var(--accent) } }
+@media(max-width:1150px) {
+  .split { grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr) }
+  .metric { padding:12px }
+  .metric span { font-size:13px }
+  .tools time { display:none }
+  .compact-list .columns { display:flex; flex-wrap:wrap }
+  .compact-list .subject { flex:1 0 80% }
+  .compact-list .button { order:1 }
+  .compact-list .badge,.compact-list time { order:2 }
+}
+@media(max-width:1020px) {
+  .split { grid-template-columns:1fr }
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .toolbar { grid-template-columns:repeat(3,minmax(0,1fr)) auto }
+  .toolbar label:first-child { grid-column:1/-1 }
+  .columns { grid-template-columns:minmax(0,1fr) 94px 128px 76px 36px; gap:6px }
+  .distribution .status-key { grid-template-columns:repeat(auto-fit,minmax(125px,1fr)) }
+}
+@media(max-width:800px) {
+  .shell,.shell.compact { display:block }
+  .desktop,.auth-art { display:none }
+  .mobile,.auth-side .brand { display:inline-flex }
+  .auth { grid-template-columns:1fr; min-height:100dvh }
+  .auth-side .brand { margin-bottom:16px }
+  .workspace { padding:20px 16px 40px; gap:16px }
+  .topbar { height:60px; padding-inline:12px }
+  .topbar time { display:none }
+  .icon,button,.button { min-height:42px }
+  .icon { width:42px }
+  .tools,.crumb { gap:4px }
+  .auth-side form { gap:16px }
+}
+@media(max-width:680px) {
+  :root { --pad:16px }
+  h1 { font-size:26px }
+  .columns.eyebrow { display:none }
+  .incident.columns { display:flex; flex-wrap:wrap; gap:8px; padding:12px }
+  .incident .subject { flex:1 0 calc(100% - 56px) }
+  .incident .badge,.incident time { order:2 }
+  .incident time { margin-left:auto }
+  .incident .actions,.incident .button { order:1 }
+  .toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .tools .primary span,.crumb>span,.crumb>svg { display:none }
+  .tools .primary { width:42px }
+  .metrics { gap:8px }
+  .metric > div { display:block }
+  .metric svg { display:block; margin-bottom:4px }
+  .themes { gap:6px }
+  .themes button { padding:6px; font-size:12px }
+  .themes svg:first-child { display:none }
+  .preview { height:60px; padding:4px }
+  .drawer fieldset { grid-template-columns:repeat(2,1fr) }
+  .drawer fieldset span { padding:12px 0 }
+  .breakdowns .donut { margin:auto }
+  .breakdowns .chart-key { flex-basis:100% }
+  input,select,textarea { font-size:16px }
+  .crumb { font-size:13px }
+  .tools .shortcut { display:none }
+}
+@media(max-width:400px) {
+  .incident time { flex-basis:100%; text-align:left }
+  .topbar { padding-inline:6px }
+  .auth-side { padding:16px }
+  .metrics small { font-size:11px }
+  .themes .row { gap:2px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  body,.panel,.rail,.topbar,button,.button,.incident,.metric,nav a { transition:background-color var(--speed),color var(--speed),border-color var(--speed),transform var(--speed) }
+  button:active,.button:active { transform:scale(.97) }
+  .metric:hover { transform:translateY(-2px) }
+  .active:before,.track span,.donut,.toast,dialog[open] { animation:enter 190ms ease-out }
+  .drawer[open] { animation:slide 200ms ease-out }
+  .spin { animation:spin 850ms linear infinite }
+  .loading img,.skeleton { animation:fade 1.3s ease-in-out infinite alternate }
+  .skeleton { background:linear-gradient(95deg,var(--panel),var(--raised),var(--panel)); min-height:88px }
+}
+@keyframes enter { from { opacity:0; transform:translateY(4px) } }
+@keyframes slide { from { transform:translateX(36px); opacity:.4 } }
+@keyframes spin { to { transform:rotate(360deg) } }
+@keyframes fade { from { opacity:.66 } }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important }
+  .signal { display:none }
+}

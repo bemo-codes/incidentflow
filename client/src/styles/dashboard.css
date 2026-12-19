@@ -1,0 +1,30 @@
+.metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px }
+.metric { display:grid; gap:6px; color:var(--text); border-top:2px solid var(--tone); padding:16px }
+.metric:hover { text-decoration:none; background:var(--raised) }
+.metric svg { color:var(--tone) }
+.metric strong { font-size:32px; font-variant-numeric:tabular-nums; line-height:1.15; letter-spacing:-.04em }
+.metric span { color:var(--secondary); font-size:13px }
+.split { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(308px,1fr); gap:var(--gap); align-items:start }
+.empty { display:grid; justify-items:center; align-content:center; gap:12px; padding:40px 16px; min-height:220px }
+.empty.panel { min-height:min(480px,60vh); background:radial-gradient(var(--line) .8px,transparent .8px) 0 0/20px 20px,var(--panel) }
+.empty h2 { font-size:22px }
+.empty p { max-width:42ch; margin-bottom:8px }
+.timeline-art { width:min(320px,90%) }
+.donut { position:relative; display:grid; justify-items:center }
+.donut-total { position:absolute; inset:0; display:grid; place-content:center; text-align:center; pointer-events:none; font-size:22px }
+.chart-key { display:grid; gap:8px; flex:1; font-size:13px }
+.chart-key i,.dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--tone); margin-right:6px }
+.chart-key .row { gap:4px }
+.track { display:flex; height:9px; border-radius:4px; overflow:hidden; background:var(--line) }
+.track span { background:var(--tone) }
+.chart-tip { padding:8px 12px; border-radius:8px; background:var(--raised); border:1px solid var(--edge); font-size:13px }
+.distribution { gap:12px }
+.distribution .chart-key { min-width:115px }
+.distribution .row { gap:8px }
+.distribution .status-key { display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px }
+.distribution .status-key span { white-space:nowrap }
+.donut .recharts-tooltip-wrapper { z-index:2 }
+.metric { grid-template-rows:1fr auto }
+.metric > div { display:grid; grid-template-columns:auto 1fr; align-items:center; align-content:start }
+.metric strong { grid-column:1/-1 }
+#active { scroll-margin-top:16px }

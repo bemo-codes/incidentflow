@@ -10,7 +10,8 @@
     "dev": "concurrently -k \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "npm run dev -w server",
     "dev:client": "npm run dev -w client",
-    "test": "npm test -w server",
+    "seed:demo": "node server/scripts/seedDemo.js",
+    "test": "npm test -w client && npm test -w server",
     "lint": "eslint .",
     "build": "npm run build -w client"
   },

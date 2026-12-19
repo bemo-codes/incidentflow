@@ -1,0 +1,35 @@
+.shell { --width:228px; display:grid; grid-template-columns:var(--width) minmax(0,1fr); min-height:100dvh; transition:grid-template-columns var(--speed) }
+.shell.compact { --width:68px }
+.rail { background:var(--rail); border-right:1px solid var(--line); position:sticky; top:0; height:100dvh; padding:0 12px 16px; display:flex; flex-direction:column; min-width:0 }
+.rail-head,.topbar { height:64px; display:flex; align-items:center; justify-content:space-between }
+.rail-head { padding-left:6px; flex-shrink:0 }
+.rail nav { display:grid; gap:4px; margin-top:24px }
+.rail nav small { padding:0 12px 8px }
+.rail nav a,.account summary { position:relative; display:flex; align-items:center; gap:12px; color:var(--secondary); padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:500 }
+.rail nav a:hover,.account summary:hover { background:var(--raised); text-decoration:none }
+.rail a.active { color:var(--accent); background:color-mix(in srgb,var(--accent) 9%,transparent) }
+.rail a.active:before { content:""; position:absolute; left:0; width:3px; height:18px; border-radius:4px; background:currentColor }
+.count { margin-left:auto; color:var(--text); background:var(--raised); border:1px solid var(--line); font:12px var(--mono); padding:1px 6px; border-radius:6px }
+.account { margin-top:auto; border-top:1px solid var(--line); padding-top:12px; position:relative }
+.account summary { padding:8px 4px }
+.account summary span:nth-child(2) { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.avatar { display:grid; place-content:center; border-radius:50%; width:36px; height:36px; background:color-mix(in srgb,var(--violet) 15%,var(--panel)); color:var(--violet); font:600 13px var(--mono); flex-shrink:0 }
+.account .panel { position:absolute; bottom:100%; left:0; width:200px; padding:8px; z-index:5 }
+.account .button,.account button { width:100%; justify-content:flex-start }
+.topbar { border-bottom:1px solid var(--line); padding:0 clamp(16px,3vw,40px); background:var(--rail) }
+.tools,.crumb { display:flex; gap:8px; align-items:center }
+.tools time { margin-right:4px }
+.workspace { max-width:1540px; margin:auto; padding:28px clamp(16px,3vw,40px) 48px; gap:24px }
+.mobile { display:none }
+@media(min-width:801px) {
+  .compact .rail :is(.brand span,nav span,nav small,summary span:nth-child(2),summary svg,.count) { display:none }
+  .compact .rail-head { height:auto; flex-direction:column; padding:16px 0 0; gap:12px }
+  .compact nav a { justify-content:center }
+}
+#commands { display:grid; margin-top:12px; gap:4px }
+#commands button { justify-content:start; border-color:transparent }
+#commands [aria-selected=true] { background:var(--raised); color:var(--accent) }
+dialog [role=combobox] { margin-top:16px }
+.rail .account summary { list-style:none }
+.account summary .avatar { flex-shrink:0 }
+.workspace .subject { overflow-wrap:anywhere }

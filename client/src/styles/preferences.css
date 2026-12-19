@@ -1,0 +1,19 @@
+.settings { max-width:850px; width:100%; gap:20px }
+.themes,.breakdowns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.themes button { display:grid; justify-content:stretch; text-align:left; padding:10px }
+.themes [aria-pressed=true] { border-color:var(--accent); color:var(--accent) }
+.themes .row { gap:6px }
+.preview { --base:#0d1117; --tile:#283444; --bar:#22d3ee; display:grid; grid-template-columns:25% 1fr; grid-template-rows:20% 1fr; padding:8px; height:92px; gap:6px; border-radius:6px; background:var(--base); border:1px solid var(--line) }
+.preview.light { --base:#edf3f9; --tile:#c7d4e2; --bar:#006c83 }
+.preview.system { background:linear-gradient(110deg,#edf3f9 48%,#0d1117 48%) }
+.preview i { border-radius:3px; background:var(--tile) }
+.preview i:first-child { grid-row:span 2; background:linear-gradient(var(--tile) 20%,var(--bar) 20% 32%,var(--tile) 32%) }
+.preview i:last-child { background:repeating-linear-gradient(var(--tile) 0 6px,transparent 6px 12px) }
+.breakdowns { grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:16px }
+.percentage { font-size:30px; letter-spacing:-.04em }
+.bar .track { margin-top:6px }
+.track.progress { height:16px }
+.metric strong { display:block; margin-top:8px }
+.metric svg { margin-right:8px }
+.auth-field { gap:6px }
+.drawer .dot { background:var(--tone) }

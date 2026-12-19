@@ -1,0 +1,18 @@
+.auth { display:grid; grid-template-columns:52fr 48fr; min-height:100dvh }
+.auth-art { display:flex; flex-direction:column; justify-content:space-between; padding:7% 10%; gap:32px; color:#f1f5f9;
+  background:radial-gradient(#273247 1px,transparent 1px) 0 0/20px 20px,#0d1117; border-right:1px solid #242d39 }
+.auth-art h2 { font-size:clamp(32px,3.5vw,56px); line-height:1.1; max-width:14ch; letter-spacing:-.05em }
+.auth-art p { color:#b4c2d6; max-width:40ch; font-size:16px; margin-top:16px }
+.network { width:100%; max-height:42vh; filter:drop-shadow(0 0 10px #22d3ee20) }
+.signal { stroke-dasharray:4 100; stroke-dashoffset:5; animation:route 3.4s ease-in-out 2 }
+@keyframes route { to { stroke-dashoffset:-101 } }
+.auth-side { display:grid; place-items:center; padding:32px 24px }
+.auth-side form { width:min(100%,400px); gap:20px }
+.auth-side p { margin-top:6px }
+.auth-side .primary { min-height:44px }
+.auth-side .brand { display:none }
+.input-icon { position:relative; display:flex; align-items:center }
+.input-icon > svg { position:absolute; left:12px; color:var(--muted); pointer-events:none }
+.input-icon input { padding:11px 42px; background:var(--panel) }
+.input-icon button { position:absolute; right:4px }
+.center { text-align:center }
