@@ -1,65 +1,128 @@
-# incidentflow
-A full-stack cloud incident management platform built with the MERN stack for reporting, tracking, investigating and resolving infrastructure incidents.
+# IncidentFlow
 
-## Local development on Windows
+**Track a service incident from the first report through recovery and reopening.** IncidentFlow is a MERN application for engineers who want to see which issues need attention, what changed during an investigation and how a previous fix worked.
 
-Use Node 22.12 or later and npm workspaces. From the repository root on a fresh checkout run `npm.cmd ci` once. Skip installation when the dependencies are already present.
+[Run locally](#run-locally) · [Try the workflow](#try-the-workflow) · [Screenshots](#screenshots) · [Test results](#test-results) · [Code0 development notes](docs/AI_USAGE.md)
 
-Copy `server/.env.example` to `server/.env` only if you need a new local configuration. Set a unique random JWT_SECRET of at least 32 characters and a development MONGODB_URI. Keep credentials out of Git. The server accepts NODE_ENV values development, test and production. Production cookies require HTTPS. JWT_EXPIRES_IN accepts a positive number and s, m, h or d.
+![IncidentFlow overview with two active critical incidents at the top of the queue and a severity breakdown](docs/screenshots/overview.webp)
+
+*Fictional demo data. The queue puts critical incidents first. The dashboard distinguishes two active critical incidents from four critical incidents overall.*
+
+## What you can do
+
+- **Triage issues.** Search by incident ID, title or service. Combine status and severity filters, change the sort order and page through results.
+- **Record a resolution.** Create, edit or delete incidents. Follow timestamped status changes and record what fixed the issue. Reopening keeps earlier resolution notes in the timeline.
+- **See the whole account.** Dashboard counts and analytics cover all of your incidents, even when the list is filtered.
+- **Keep accounts separate.** Each user has a private incident list. The server checks ownership on reads and writes.
+- **Work across devices.** Use the responsive layout, collapsible sidebar, keyboard command palette and light, dark or system theme.
+
+## Run locally
+
+Use Node.js 22.12 or later with npm, Git and either a running local MongoDB instance or a MongoDB Atlas development database. The commands below use Windows PowerShell.
+
+### 1. Install the workspaces
+
+```powershell
+git clone https://github.com/bemo-codes/incidentflow.git
+cd incidentflow
+npm.cmd ci
+```
+
+Run commands from the repository root. On macOS or Linux, use `npm` in place of `npm.cmd` and `cp` in place of `Copy-Item`.
+
+### 2. Configure the server
+
+On a fresh checkout, copy the example and generate a signing secret locally.
+
+```powershell
+Copy-Item server/.env.example server/.env
+node -p "require('node:crypto').randomBytes(32).toString('hex')"
+```
+
+Open `server/.env` in a local editor. Paste the generated value after `JWT_SECRET=`. Keep the file and the generated value private.
+
+| Variable | Local configuration |
+| --- | --- |
+| `PORT` | `5000`, the port targeted by the Vite proxy |
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017/incidentflow` for a running local database, or your Atlas URI with the `incidentflow` database selected |
+| `JWT_SECRET` | The random value generated above |
+| `JWT_EXPIRES_IN` | `1h` |
+| `NODE_ENV` | `development` |
+
+For Atlas, allow your current IP and use a database user with `readWrite` access to `incidentflow`. Keep the cluster hostname and options from Atlas. Encode reserved characters in the URI credentials. Keep secrets out of the client, screenshots and commits.
+
+### 3. Start the app
 
 ```powershell
 npm.cmd run dev
 ```
 
-The React scaffold proxies /api to localhost port 5000. Keep the Vite proxy and server PORT aligned. Use `npm.cmd run dev:server` or `npm.cmd run dev:client` for one workspace. Check readiness at /api/health. See the [API guide](docs/api.md).
+Open the **Local** URL printed by Vite. The port may vary. Check [API readiness](http://localhost:5000/api/health) for `{"ready":true}`. To run the two workspaces in separate terminals, use `npm.cmd run dev:server` and `npm.cmd run dev:client`.
 
-## Fictional demo incidents
+## Try the workflow
 
-The optional seed command targets only the existing account `shivam.demo@example.com`. It never runs at startup. It inserts fictional incidents for demonstrations and does not create or change accounts.
+A fresh account starts empty. You can try the full workflow with a single incident.
 
-Run from the repository root in a development PowerShell session. For the offline preview, set the mode only if the shell has no mode already.
+1. Register a test account and create **AWS EC2 instance unreachable** for the **Infrastructure** service. Set severity to **Critical** and describe the failed health checks.
+2. Refresh the browser. Find the incident by searching for `EC2` and selecting **Critical**.
+3. Change **Open → Investigating → Monitoring**. Try to resolve with blank notes to check validation.
+4. Enter “Restored the service configuration and verified that health checks pass.” Resolve the incident. Check that the active count drops by one.
+5. Reopen the incident, refresh and read the timeline. The current status should be **Open** and the previous resolution should still be visible.
+6. For an ownership check, open a private browser window, register a second account and visit the first account's incident URL. The incident should be inaccessible.
 
-```powershell
-if (!(Test-Path Env:NODE_ENV)) { $env:NODE_ENV = 'development' }
-npm.cmd run seed:demo -- --dry-run
-```
+## Screenshots
 
-The preview validates the 24 scenarios with the server validators, transition logic and Mongoose model. It uses a temporary ObjectId in memory and prints the planned distribution. It neither loads the environment file nor connects to MongoDB, so it cannot check account existence or count records already inserted.
+The first three views show the same 24 fictional incidents. The timeline shows a separate incident created during manual testing.
 
-Before confirming, verify that the local server configuration and any shell overrides point to a **development database**. Environment labels cannot detect a production URI mistakenly configured as development. Use the normal server settings, including explicit `NODE_ENV=development`, and ensure the application has initialized its unique incident ID index. Register the demo account through the app first if necessary. Never put credentials on the command line.
+### Find an incident
 
-```powershell
-npm.cmd run seed:demo -- --confirm
-```
+![Search, filters, severity badges and status labels in the incident list](docs/screenshots/incidents.webp)
 
-The confirmation flag authorizes insertion. Missing or mixed flags are refused. The write path loads the normal server settings, rejects non-development modes in the shell or file and stops if the demo account or required unique index is missing. It selects the owner by email and uses the stored ObjectId.
+### Check the numbers
 
-Each scenario has a stable key. Its key and owner ID determine an `INC-` identifier with 16 uppercase hexadecimal digits. Matching records are skipped even if edited. A conflicting owner stops the run. The unique index protects concurrent runs. Inserts are sequential, so an interruption can leave a partial set. Rerun after correcting the issue to insert only missing IDs. A deleted demo incident will be recreated on a later run. Existing timestamps are never refreshed.
+![Analytics showing 10 resolved out of 24 incidents, a resolution rate of 41.7 percent](docs/screenshots/analytics.webp)
 
-For an initially empty demo account, expect 24 incidents created within the previous 30 days, 14 active including 2 critical, and 10 resolved. Two active histories retain earlier resolution notes. Existing incidents contribute separately to dashboard totals.
+### Reopen without losing the previous fix
 
-| Status | Count | Severity | Count |
-| --- | ---: | --- | ---: |
-| Open | 5 | Critical | 4 |
-| Investigating | 5 | High | 7 |
-| Monitoring | 4 | Medium | 8 |
-| Resolved | 10 | Low | 5 |
+![Timeline showing the original resolution note followed by a return to Open](docs/screenshots/history.webp)
 
-Run `npm.cmd test -w server -- tests/seedDemo.test.js` for isolated seed checks without database access.
+## Architecture
 
-## Verification
+| Layer | Implementation | Responsibility |
+| --- | --- | --- |
+| Client | React, Vite, React Router, Recharts, CSS | Routes, forms, session state, charts and API requests |
+| API | Node.js, Express, Zod | Authentication, input validation, ownership checks, status transitions and statistics |
+| Storage | MongoDB, Mongoose | Users, incidents, resolution notes and embedded history |
+| Tests | Vitest, React Testing Library, jsdom, Supertest, mongodb-memory-server | Component behavior and API workflows against a disposable database |
 
-```powershell
-npm.cmd ls --depth=0
-npm.cmd test
-npm.cmd run lint
-npm.cmd run build
-```
+During development, Vite forwards `/api` calls to Express. The server uses an HTTP-only cookie for the session, checks the authenticated user and scopes database queries to that account. A status change updates the incident and its history together. The client then refreshes the relevant views.
 
-Tests use disposable secrets and start MongoDB through mongodb-memory-server. They require no .env or Atlas access. Allow time for the first MongoDB binary download from fastdl.mongodb.org. The integration suite needs local loopback and a writable node_modules cache. It fails if the isolated database cannot start.
+See the [API guide](docs/api.md) for request formats and the [testing guide](docs/TESTING.md) for additional checks.
 
-For checks that need neither networking nor a running database, run the following. This subset exercises the HTTP stack in process and mocks database operations.
+## Test results
 
-```powershell
-npm.cmd test -w server -- tests/app.test.js tests/private.test.js tests/isolation.test.js tests/history.test.js tests/query.test.js
-```
+The local verification runs on Windows passed **79 tests across 12 files**. The two workspaces were run separately.
+
+| Command | Recorded result |
+| --- | --- |
+| `npm.cmd test -w server` | 62 passed across 9 files, including 7 demo data tests |
+| `npm.cmd test -w client` | 17 passed across 3 files |
+| `npm.cmd run lint` | Passed |
+| `npm.cmd run build` | Passed with a bundle size warning |
+| `npm.cmd audit` | 0 vulnerabilities reported at the time of the check |
+
+Run `npm.cmd test` for the combined suite. Database tests use a disposable MongoDB instance. The first run needs access to download the MongoDB binary, a writable cache and local loopback connections. If the first run times out, check the download and rerun once it completes. Skipped tests do not count as passes.
+
+## AI development experience
+
+I used the **CodeZero (Code0) VS Code extension with OpenAI Codex** for planning, backend development, React integration, debugging and demo data. I checked the generated work in PowerShell and through the browser. The most useful check was reopening a resolved incident and confirming that the earlier explanation remained in its timeline.
+
+[Five activities, independent checks and outcomes](docs/AI_USAGE.md)
+
+## Limitations
+
+- Incident reports are entered manually. The app does not poll cloud infrastructure or detect outages automatically.
+- Workspaces are private to individual accounts. Shared team queues, on-call schedules and external notifications are outside this version.
+- The production build reported a 564.85 kB minified entry chunk. Further code splitting is a possible improvement.
+
+Built by [Shivam Kurlekar](https://github.com/bemo-codes).
